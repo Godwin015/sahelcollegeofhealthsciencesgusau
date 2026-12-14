@@ -140,6 +140,134 @@
             opacity: 0;
             transform: scale(0.95);
         }
+
+        /* News Article Photo Thumbnail Strip */
+        .news-thumb {
+            cursor: pointer;
+            overflow: hidden;
+            border-radius: 0.5rem;
+        }
+
+        .news-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .news-thumb:hover img {
+            transform: scale(1.1);
+        }
+
+        /* Reusable Photo Lightbox */
+        #photo-lightbox {
+            position: fixed;
+            inset: 0;
+            z-index: 3000;
+            background: rgba(0, 0, 0, 0.92);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.25s ease;
+        }
+
+        #photo-lightbox.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        #photo-lightbox figure {
+            max-width: 95vw;
+            max-height: 90vh;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        #photo-lightbox img {
+            max-width: 95vw;
+            max-height: 80vh;
+            object-fit: contain;
+            border-radius: 0.5rem;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+            user-select: none;
+        }
+
+        .lightbox-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.15);
+            color: #fff;
+            border-radius: 9999px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: background 0.2s ease;
+            user-select: none;
+        }
+
+        .lightbox-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        #lightbox-prev {
+            left: 10px;
+        }
+
+        #lightbox-next {
+            right: 10px;
+        }
+
+        #lightbox-close {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.15);
+            color: #fff;
+            border-radius: 9999px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+
+        #lightbox-close:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        #lightbox-counter {
+            margin-top: 12px;
+            color: #e5e7eb;
+            font-size: 0.875rem;
+            letter-spacing: 0.02em;
+        }
+
+        @media (max-width: 640px) {
+            .lightbox-btn {
+                width: 40px;
+                height: 40px;
+                font-size: 1.25rem;
+            }
+
+            #lightbox-prev {
+                left: 4px;
+            }
+
+            #lightbox-next {
+                right: 4px;
+            }
+        }
     </style>
 </head>
 
@@ -705,7 +833,7 @@
                 <p class="text-gray-600 max-w-2xl mx-auto text-sm md:text-base">News, announcements, and updates from Sahel College of Health Sciences and Advanced Studies.</p>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 px-2">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 px-2">
                 <article class="bg-white rounded-xl overflow-hidden shadow-md hover:shadow-xl transform hover:-translate-y-1 transition">
                     <img src="inducction.jpg" alt="Sahel College 2026 graduation ceremony" loading="lazy" class="w-full h-56 object-cover">
                     <div class="p-5">
@@ -725,6 +853,60 @@ The development reflects the College's commitment to providing quality health sc
 The Management of Sahel College congratulates the newly inducted Dietetics Technicians and appreciates the Institute of Dietetics in Nigeria, distinguished guests, parents, guardians and all stakeholders whose contributions made the historic occasion successful.<br>
 
 The College remains committed to strengthening its academic programmes, professional partnerships and training facilities towards improving healthcare delivery and human capacity development in Zamfara State and Nigeria at large.</p>
+
+                        <div class="mt-5 pt-4 border-t border-gray-100">
+                            <p class="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-3">Photos from the Ceremony</p>
+                            <div class="grid grid-cols-3 sm:grid-cols-4 gap-2">
+                            <div class="news-thumb aspect-square" data-gallery="induction-ceremony" data-index="0">
+                                <img src="induction.jpg" alt="Sahel College Induction Ceremony photo 1" loading="lazy">
+                            </div>
+                            <div class="news-thumb aspect-square" data-gallery="induction-ceremony" data-index="1">
+                                <img src="induction2.jpg" alt="Sahel College Induction Ceremony photo 2" loading="lazy">
+                            </div>
+                            <div class="news-thumb aspect-square" data-gallery="induction-ceremony" data-index="2">
+                                <img src="induction3.jpg" alt="Sahel College Induction Ceremony photo 3" loading="lazy">
+                            </div>
+                            <div class="news-thumb aspect-square" data-gallery="induction-ceremony" data-index="3">
+                                <img src="induction4.jpg" alt="Sahel College Induction Ceremony photo 4" loading="lazy">
+                            </div>
+                            <div class="news-thumb aspect-square" data-gallery="induction-ceremony" data-index="4">
+                                <img src="induction5.jpg" alt="Sahel College Induction Ceremony photo 5" loading="lazy">
+                            </div>
+                            <div class="news-thumb aspect-square" data-gallery="induction-ceremony" data-index="5">
+                                <img src="induction6.jpg" alt="Sahel College Induction Ceremony photo 6" loading="lazy">
+                            </div>
+                            <div class="news-thumb aspect-square" data-gallery="induction-ceremony" data-index="6">
+                                <img src="induction7.jpg" alt="Sahel College Induction Ceremony photo 7" loading="lazy">
+                            </div>
+                            <div class="news-thumb aspect-square" data-gallery="induction-ceremony" data-index="7">
+                                <img src="induction8.jpg" alt="Sahel College Induction Ceremony photo 8" loading="lazy">
+                            </div>
+                            <div class="news-thumb aspect-square" data-gallery="induction-ceremony" data-index="8">
+                                <img src="induction9.jpg" alt="Sahel College Induction Ceremony photo 9" loading="lazy">
+                            </div>
+                            <div class="news-thumb aspect-square" data-gallery="induction-ceremony" data-index="9">
+                                <img src="induction10.jpg" alt="Sahel College Induction Ceremony photo 10" loading="lazy">
+                            </div>
+                            <div class="news-thumb aspect-square" data-gallery="induction-ceremony" data-index="10">
+                                <img src="induction11.jpg" alt="Sahel College Induction Ceremony photo 11" loading="lazy">
+                            </div>
+                            <div class="news-thumb aspect-square" data-gallery="induction-ceremony" data-index="11">
+                                <img src="induction12.jpg" alt="Sahel College Induction Ceremony photo 12" loading="lazy">
+                            </div>
+                            <div class="news-thumb aspect-square" data-gallery="induction-ceremony" data-index="12">
+                                <img src="induction13.jpg" alt="Sahel College Induction Ceremony photo 13" loading="lazy">
+                            </div>
+                            <div class="news-thumb aspect-square" data-gallery="induction-ceremony" data-index="13">
+                                <img src="induction14.jpg" alt="Sahel College Induction Ceremony photo 14" loading="lazy">
+                            </div>
+                            <div class="news-thumb aspect-square" data-gallery="induction-ceremony" data-index="14">
+                                <img src="induction15.jpg" alt="Sahel College Induction Ceremony photo 15" loading="lazy">
+                            </div>
+                            <div class="news-thumb aspect-square" data-gallery="induction-ceremony" data-index="15">
+                                <img src="induction16.jpg" alt="Sahel College Induction Ceremony photo 16" loading="lazy">
+                            </div>
+                            </div>
+                        </div>
                     </div>
                 </article>
 
@@ -750,6 +932,108 @@ The Management expressed profound appreciation to the traditional institution, g
 
 The institution congratulated the graduating students on their academic achievements, welcomed the newly matriculated students and congratulated the newly sworn-in student executives. The new leaders were encouraged to demonstrate integrity, responsibility, accountability and commitment in the discharge of their duties. <br>
 The event concluded with renewed commitment to strengthening the College's academic standards, institutional partnerships and contribution to healthcare education and human capacity development.</p>
+
+                        <div class="mt-5 pt-4 border-t border-gray-100">
+                            <p class="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-3">Photos from the Ceremony</p>
+                            <div class="grid grid-cols-3 sm:grid-cols-4 gap-2">
+                                <div class="news-thumb aspect-square" data-gallery="graduation-ceremony" data-index="0">
+                                    <img src="graduation.jpg" alt="Sahel College Matriculation and Graduation Ceremony photo 1" loading="lazy">
+                                </div>
+                                <div class="news-thumb aspect-square" data-gallery="graduation-ceremony" data-index="1">
+                                    <img src="graduation1.jpg" alt="Sahel College Matriculation and Graduation Ceremony photo 2" loading="lazy">
+                                </div>
+                                <div class="news-thumb aspect-square" data-gallery="graduation-ceremony" data-index="2">
+                                    <img src="graduation2.jpg" alt="Sahel College Matriculation and Graduation Ceremony photo 3" loading="lazy">
+                                </div>
+                                <div class="news-thumb aspect-square" data-gallery="graduation-ceremony" data-index="3">
+                                    <img src="graduation3.jpg" alt="Sahel College Matriculation and Graduation Ceremony photo 4" loading="lazy">
+                                </div>
+                                <div class="news-thumb aspect-square" data-gallery="graduation-ceremony" data-index="4">
+                                    <img src="graduation4.jpg" alt="Sahel College Matriculation and Graduation Ceremony photo 5" loading="lazy">
+                                </div>
+                                <div class="news-thumb aspect-square" data-gallery="graduation-ceremony" data-index="5">
+                                    <img src="graduation5.jpg" alt="Sahel College Matriculation and Graduation Ceremony photo 6" loading="lazy">
+                                </div>
+                                <div class="news-thumb aspect-square" data-gallery="graduation-ceremony" data-index="6">
+                                    <img src="graduation6.jpg" alt="Sahel College Matriculation and Graduation Ceremony photo 7" loading="lazy">
+                                </div>
+                                <div class="news-thumb aspect-square" data-gallery="graduation-ceremony" data-index="7">
+                                    <img src="graduation7.jpg" alt="Sahel College Matriculation and Graduation Ceremony photo 8" loading="lazy">
+                                </div>
+                                <div class="news-thumb aspect-square" data-gallery="graduation-ceremony" data-index="8">
+                                    <img src="graduation8.jpg" alt="Sahel College Matriculation and Graduation Ceremony photo 9" loading="lazy">
+                                </div>
+                                <div class="news-thumb aspect-square" data-gallery="graduation-ceremony" data-index="9">
+                                    <img src="graduation9.jpg" alt="Sahel College Matriculation and Graduation Ceremony photo 10" loading="lazy">
+                                </div>
+                                <div class="news-thumb aspect-square" data-gallery="graduation-ceremony" data-index="10">
+                                    <img src="graduation10.jpg" alt="Sahel College Matriculation and Graduation Ceremony photo 11" loading="lazy">
+                                </div>
+                                <div class="news-thumb aspect-square" data-gallery="graduation-ceremony" data-index="11">
+                                    <img src="graduation11.jpg" alt="Sahel College Matriculation and Graduation Ceremony photo 12" loading="lazy">
+                                </div>
+                                <div class="news-thumb aspect-square" data-gallery="graduation-ceremony" data-index="12">
+                                    <img src="graduation12.jpg" alt="Sahel College Matriculation and Graduation Ceremony photo 13" loading="lazy">
+                                </div>
+                                <div class="news-thumb aspect-square" data-gallery="graduation-ceremony" data-index="13">
+                                    <img src="graduation13.jpg" alt="Sahel College Matriculation and Graduation Ceremony photo 14" loading="lazy">
+                                </div>
+                                <div class="news-thumb aspect-square" data-gallery="graduation-ceremony" data-index="14">
+                                    <img src="graduation14.jpg" alt="Sahel College Matriculation and Graduation Ceremony photo 15" loading="lazy">
+                                </div>
+                                <div class="news-thumb aspect-square" data-gallery="graduation-ceremony" data-index="15">
+                                    <img src="graduation15.jpg" alt="Sahel College Matriculation and Graduation Ceremony photo 16" loading="lazy">
+                                </div>
+                                <div class="news-thumb aspect-square" data-gallery="graduation-ceremony" data-index="16">
+                                    <img src="graduation16.jpg" alt="Sahel College Matriculation and Graduation Ceremony photo 17" loading="lazy">
+                                </div>
+                                <div class="news-thumb aspect-square" data-gallery="graduation-ceremony" data-index="17">
+                                    <img src="graduation17.jpg" alt="Sahel College Matriculation and Graduation Ceremony photo 18" loading="lazy">
+                                </div>
+                                <div class="news-thumb aspect-square" data-gallery="graduation-ceremony" data-index="18">
+                                    <img src="graduation18.jpg" alt="Sahel College Matriculation and Graduation Ceremony photo 19" loading="lazy">
+                                </div>
+                                <div class="news-thumb aspect-square" data-gallery="graduation-ceremony" data-index="19">
+                                    <img src="graduation19.jpg" alt="Sahel College Matriculation and Graduation Ceremony photo 20" loading="lazy">
+                                </div>
+                                <div class="news-thumb aspect-square" data-gallery="graduation-ceremony" data-index="20">
+                                    <img src="graduation20.jpg" alt="Sahel College Matriculation and Graduation Ceremony photo 21" loading="lazy">
+                                </div>
+                                <div class="news-thumb aspect-square" data-gallery="graduation-ceremony" data-index="21">
+                                    <img src="graduation21.jpg" alt="Sahel College Matriculation and Graduation Ceremony photo 22" loading="lazy">
+                                </div>
+                                <div class="news-thumb aspect-square" data-gallery="graduation-ceremony" data-index="22">
+                                    <img src="graduation22.jpg" alt="Sahel College Matriculation and Graduation Ceremony photo 23" loading="lazy">
+                                </div>
+                                <div class="news-thumb aspect-square" data-gallery="graduation-ceremony" data-index="23">
+                                    <img src="graduation23.jpg" alt="Sahel College Matriculation and Graduation Ceremony photo 24" loading="lazy">
+                                </div>
+                                <div class="news-thumb aspect-square" data-gallery="graduation-ceremony" data-index="24">
+                                    <img src="graduation24.jpg" alt="Sahel College Matriculation and Graduation Ceremony photo 25" loading="lazy">
+                                </div>
+                                <div class="news-thumb aspect-square" data-gallery="graduation-ceremony" data-index="25">
+                                    <img src="graduation25.jpg" alt="Sahel College Matriculation and Graduation Ceremony photo 26" loading="lazy">
+                                </div>
+                                <div class="news-thumb aspect-square" data-gallery="graduation-ceremony" data-index="26">
+                                    <img src="graduation26.jpg" alt="Sahel College Matriculation and Graduation Ceremony photo 27" loading="lazy">
+                                </div>
+                                <div class="news-thumb aspect-square" data-gallery="graduation-ceremony" data-index="27">
+                                    <img src="graduation27.jpg" alt="Sahel College Matriculation and Graduation Ceremony photo 28" loading="lazy">
+                                </div>
+                                <div class="news-thumb aspect-square" data-gallery="graduation-ceremony" data-index="28">
+                                    <img src="graduation28.jpg" alt="Sahel College Matriculation and Graduation Ceremony photo 29" loading="lazy">
+                                </div>
+                                <div class="news-thumb aspect-square" data-gallery="graduation-ceremony" data-index="29">
+                                    <img src="graduation29.jpg" alt="Sahel College Matriculation and Graduation Ceremony photo 30" loading="lazy">
+                                </div>
+                                <div class="news-thumb aspect-square" data-gallery="graduation-ceremony" data-index="30">
+                                    <img src="graduation30.jpg" alt="Sahel College Matriculation and Graduation Ceremony photo 31" loading="lazy">
+                                </div>
+                                <div class="news-thumb aspect-square" data-gallery="graduation-ceremony" data-index="31">
+                                    <img src="graduation31.jpg" alt="Sahel College Matriculation and Graduation Ceremony photo 32" loading="lazy">
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </article>
 
@@ -1362,6 +1646,17 @@ The event concluded with renewed commitment to strengthening the College's acade
         </div>
     </footer>
 
+    <!-- Reusable Photo Lightbox: register any gallery via data-gallery/data-index on thumbnails -->
+    <div id="photo-lightbox">
+        <div id="lightbox-close" aria-label="Close">&times;</div>
+        <div id="lightbox-prev" class="lightbox-btn" aria-label="Previous photo">&#10094;</div>
+        <div id="lightbox-next" class="lightbox-btn" aria-label="Next photo">&#10095;</div>
+        <figure>
+            <img id="lightbox-image" src="" alt="">
+            <figcaption id="lightbox-counter"></figcaption>
+        </figure>
+    </div>
+
     <script>
         // Hero Slide Automation Auto-loop
         let heroSlideIndex = 0;
@@ -1456,6 +1751,114 @@ The event concluded with renewed commitment to strengthening the College's acade
             continueBtn.addEventListener('click', closePopup);
             popup.addEventListener('click', (e) => { if (e.target === popup) closePopup(); });
         });
+
+        // Reusable News Photo Lightbox Gallery Engine
+        // Register additional news photo sets here with a label and image list,
+        // then set data-gallery="<key>" and data-index on each thumbnail in the HTML.
+        const galleryData = {
+            'induction-ceremony': {
+                label: 'Sahel College Induction Ceremony',
+                images: [
+                    'induction.jpg', 'induction2.jpg', 'induction3.jpg', 'induction4.jpg',
+                    'induction5.jpg', 'induction6.jpg', 'induction7.jpg', 'induction8.jpg',
+                    'induction9.jpg', 'induction10.jpg', 'induction11.jpg', 'induction12.jpg',
+                    'induction13.jpg', 'induction14.jpg', 'induction15.jpg', 'induction16.jpg'
+                ]
+            },
+            'graduation-ceremony': {
+                label: 'Sahel College Matriculation and Graduation Ceremony',
+                images: [
+                    'graduation.jpg', 'graduation1.jpg', 'graduation2.jpg', 'graduation3.jpg',
+                    'graduation4.jpg', 'graduation5.jpg', 'graduation6.jpg', 'graduation7.jpg',
+                    'graduation8.jpg', 'graduation9.jpg', 'graduation10.jpg', 'graduation11.jpg',
+                    'graduation12.jpg', 'graduation13.jpg', 'graduation14.jpg', 'graduation15.jpg',
+                    'graduation16.jpg', 'graduation17.jpg', 'graduation18.jpg', 'graduation19.jpg',
+                    'graduation20.jpg', 'graduation21.jpg', 'graduation22.jpg', 'graduation23.jpg',
+                    'graduation24.jpg', 'graduation25.jpg', 'graduation26.jpg', 'graduation27.jpg',
+                    'graduation28.jpg', 'graduation29.jpg', 'graduation30.jpg', 'graduation31.jpg'
+                ]
+            }
+        };
+
+        const lightbox = document.getElementById('photo-lightbox');
+        const lightboxImage = document.getElementById('lightbox-image');
+        const lightboxCounter = document.getElementById('lightbox-counter');
+        let activeGallery = null;
+        let activeIndex = 0;
+
+        function updateLightboxImage() {
+            const gallery = galleryData[activeGallery];
+            if (!gallery) return;
+            const images = gallery.images;
+            lightboxImage.src = images[activeIndex];
+            lightboxImage.alt = `${gallery.label} photo ${activeIndex + 1}`;
+            lightboxCounter.textContent = `${activeIndex + 1} / ${images.length}`;
+        }
+
+        function openLightbox(galleryName, index) {
+            if (!galleryData[galleryName]) return;
+            activeGallery = galleryName;
+            activeIndex = index;
+            updateLightboxImage();
+            lightbox.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            lightbox.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        function showNextPhoto() {
+            const gallery = galleryData[activeGallery];
+            if (!gallery) return;
+            const images = gallery.images;
+            activeIndex = (activeIndex + 1) % images.length;
+            updateLightboxImage();
+        }
+
+        function showPrevPhoto() {
+            const gallery = galleryData[activeGallery];
+            if (!gallery) return;
+            const images = gallery.images;
+            activeIndex = (activeIndex - 1 + images.length) % images.length;
+            updateLightboxImage();
+        }
+
+        document.querySelectorAll('.news-thumb').forEach(thumb => {
+            thumb.addEventListener('click', function() {
+                const galleryName = this.getAttribute('data-gallery');
+                const index = parseInt(this.getAttribute('data-index'), 10);
+                openLightbox(galleryName, index);
+            });
+        });
+
+        document.getElementById('lightbox-close').addEventListener('click', closeLightbox);
+        document.getElementById('lightbox-next').addEventListener('click', showNextPhoto);
+        document.getElementById('lightbox-prev').addEventListener('click', showPrevPhoto);
+        lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
+
+        document.addEventListener('keydown', (e) => {
+            if (!lightbox.classList.contains('active')) return;
+            if (e.key === 'Escape') closeLightbox();
+            if (e.key === 'ArrowRight') showNextPhoto();
+            if (e.key === 'ArrowLeft') showPrevPhoto();
+        });
+
+        // Touch Swipe Navigation for Mobile Lightbox
+        let touchStartX = 0;
+        lightbox.addEventListener('touchstart', (e) => {
+            touchStartX = e.changedTouches[0].screenX;
+        }, { passive: true });
+
+        lightbox.addEventListener('touchend', (e) => {
+            const touchEndX = e.changedTouches[0].screenX;
+            const swipeDistance = touchEndX - touchStartX;
+            if (Math.abs(swipeDistance) > 40) {
+                if (swipeDistance < 0) showNextPhoto();
+                else showPrevPhoto();
+            }
+        }, { passive: true });
     </script>
     <script src="https://public-frontend-cos.metadl.com/commonfile/appPlugins-atoms-prod-1768232029834.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 </body>
